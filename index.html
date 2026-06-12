@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJA Auto Elétrica</title>
+  <meta name="description" content="MJA Auto Elétrica — especializada em elétrica, eletrônica e programação de veículos pesados em Cuiabá/MT. Diagnóstico avançado, manutenção de alternadores, motores de partida e atendimento a frotas desde 2019." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="MJA Auto Elétrica" />
+  <meta name="language" content="pt-BR" />
+  <meta http-equiv="Content-Language" content="pt-BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MJA Auto Elétrica" />
+  <meta property="og:description" content="Especializada em elétrica, eletrônica e programação de veículos pesados em Cuiabá/MT. Qualidade, confiança e agilidade desde 2019." />
+  <meta property="og:image" content="1780452406121_img_7076.jpeg" />
+  <meta property="og:url" content="" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/jpeg" href="1780452406121_img_7076.jpeg" />
+  <link rel="apple-touch-icon" href="1780452406121_img_7076.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:       #CC1717;
+      --red-dark:  #9E0F0F;
+      --red-light: #E53030;
+      --black:     #111111;
+      --gray-dark: #222222;
+      --gray:      #444444;
+      --gray-mid:  #777777;
+      --gray-light:#F5F5F5;
+      --white:     #FFFFFF;
+      --font-heading: 'Oswald', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --header-h: 72px;
+      --radius: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== ANIMAÇÕES ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes rotateRing {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes heroEntrance {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-6px); }
+    }
+    @keyframes pulseRing {
+      0%   { box-shadow: 0 4px 18px rgba(37,211,102,.38), 0 0 0 0 rgba(37,211,102,.55); }
+      70%  { box-shadow: 0 4px 18px rgba(37,211,102,.38), 0 0 0 18px rgba(37,211,102,0); }
+      100% { box-shadow: 0 4px 18px rgba(37,211,102,.38), 0 0 0 0 rgba(37,211,102,0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes scrollBar {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.from-left  { transform: translateX(-36px); }
+    .reveal.from-right { transform: translateX(36px); }
+    .reveal.scale      { transform: scale(.9); }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+    .delay-4 { transition-delay: .4s; }
+    .delay-5 { transition-delay: .5s; }
+    .delay-6 { transition-delay: .6s; }
+    .delay-7 { transition-delay: .7s; }
+    .delay-8 { transition-delay: .8s; }
+
+    /* ========== BARRA DE PROGRESSO DE SCROLL ========== */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-light));
+      z-index: 1100;
+      transition: width .08s linear;
+    }
+
+    /* ========== HEADER ========== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(10,10,10,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+      transition: background .3s;
+    }
+
+    #header .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      height: 52px;
+      width: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+      transition: box-shadow .3s;
+    }
+
+    .logo-wrap:hover img {
+      box-shadow: 0 0 16px rgba(204,23,23,.5);
+    }
+
+    #header nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    #header nav a {
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      padding: 7px 13px;
+      border-radius: 6px;
+      transition: color .2s, background .2s;
+      position: relative;
+    }
+
+    #header nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 13px; right: 13px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform .25s;
+      border-radius: 2px;
+    }
+
+    #header nav a:hover,
+    #header nav a.active {
+      color: var(--white);
+      background: rgba(255,255,255,.06);
+    }
+
+    #header nav a.active::after,
+    #header nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn-header {
+      font-family: var(--font-body);
+      font-size: .84rem;
+      font-weight: 600;
+      background: var(--red);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-header:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(204,23,23,.35);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: rgba(10,10,10,.98);
+      backdrop-filter: blur(16px);
+      padding: 16px 24px 28px;
+      z-index: 999;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 2px; }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,.8);
+      font-size: .95rem;
+      font-weight: 500;
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .mobile-menu a:hover { color: var(--red-light); padding-left: 14px; }
+
+    .mobile-menu .m-wpp {
+      margin-top: 16px;
+      background: var(--red);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 13px 20px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .2s;
+    }
+
+    .mobile-menu .m-wpp:hover { background: var(--red-dark); padding-left: 20px; }
+
+    /* ========== HERO ========== */
+    #hero {
+      margin-top: var(--header-h);
+      min-height: calc(100vh - var(--header-h));
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--black);
+      background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.75) 50%, rgba(10,10,10,.6) 100%);
+      z-index: 1;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(204,23,23,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204,23,23,.05) 1px, transparent 1px);
+      background-size: 52px 52px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(204,23,23,.2) 0%, transparent 65%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      padding: 72px 0;
+    }
+
+    .hero-content { max-width: 580px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(204,23,23,.18);
+      border: 1px solid rgba(204,23,23,.45);
+      color: #ff6b6b;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: heroEntrance .8s ease both, floatBadge 3.5s ease-in-out 1s infinite;
+    }
+
+    .hero-badge svg { color: var(--red-light); flex-shrink: 0; }
+
+    #hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      animation: heroEntrance .85s .15s ease both;
+    }
+
+    #hero h1 span { color: var(--red-light); }
+
+    #hero h2 {
+      font-family: var(--font-body);
+      font-size: clamp(.97rem, 1.8vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(255,255,255,.68);
+      line-height: 1.75;
+      margin-bottom: 38px;
+      animation: heroEntrance .85s .3s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: heroEntrance .85s .45s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(90deg, var(--red), var(--red-light), var(--red));
+      background-size: 200% auto;
+      color: var(--white);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      transition: background-position .4s ease, transform .15s, box-shadow .2s;
+      border: 2px solid var(--red);
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+      border-color: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(204,23,23,.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,.08);
+      color: var(--white);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,.3);
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.15);
+      border-color: rgba(255,255,255,.55);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      flex-wrap: wrap;
+      animation: heroEntrance .85s .6s ease both;
+    }
+
+    .stat-item { text-align: left; }
+
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--red-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 5px;
+    }
+
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: scaleIn 1s .3s ease both;
+    }
+
+    .hero-logo-box {
+      position: relative;
+      width: 360px;
+      height: 360px;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(204,23,23,.35);
+      animation: rotateRing 14s linear infinite;
+    }
+
+    .ring-2 {
+      inset: 20px;
+      border-color: rgba(204,23,23,.18);
+      animation-direction: reverse;
+      animation-duration: 20s;
+    }
+
+    .ring-3 {
+      inset: -18px;
+      border: 1px dashed rgba(204,23,23,.12);
+      animation-duration: 30s;
+    }
+
+    .hero-logo-box img {
+      position: absolute;
+      inset: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 70px rgba(204,23,23,.4), 0 0 140px rgba(204,23,23,.18);
+    }
+
+    /* ========== SECTIONS COMPARTILHADAS ========== */
+    section { padding: 96px 0; }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    h2.section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      font-weight: 700;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--gray-mid);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-tag { justify-content: center; }
+    .section-header.centered .section-desc { margin: 0 auto; }
+
+    /* seção escura - títulos brancos */
+    .dark-section h2.section-title { color: var(--white); }
+    .dark-section .section-tag { color: #ff7070; }
+    .dark-section .section-tag::before { background: #ff7070; }
+    .dark-section .section-desc { color: rgba(255,255,255,.6); }
+
+    /* ========== MVV ========== */
+    #mvv {
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--black);
+      background-image: url('https://images.unsplash.com/photo-1581092921461-7031e4bfb083?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #mvv::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8,8,8,.88);
+    }
+
+    #mvv .container { position: relative; z-index: 1; }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .mvv-card {
+      background: rgba(255,255,255,.04);
+      padding: 44px 36px;
+      text-align: center;
+      position: relative;
+      transition: background .3s;
+    }
+
+    .mvv-card:hover { background: rgba(204,23,23,.1); }
+
+    .mvv-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .mvv-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(204,23,23,.12);
+      border: 1px solid rgba(204,23,23,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      color: var(--red-light);
+      transition: background .3s, border-color .3s;
+    }
+
+    .mvv-card:hover .mvv-icon {
+      background: rgba(204,23,23,.22);
+      border-color: rgba(204,23,23,.55);
+    }
+
+    h3.mvv-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .mvv-card p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.58);
+      line-height: 1.75;
+    }
+
+    /* ========== SOBRE ========== */
+    #sobre { background: var(--white); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-visual { position: relative; }
+
+    .sobre-img-wrap {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(204,23,23,.18) 0%, transparent 60%);
+    }
+
+    .sobre-img-wrap img {
+      position: relative;
+      z-index: 1;
+      max-width: 68%;
+      border-radius: 50%;
+      border: 3px solid rgba(204,23,23,.45);
+      box-shadow: 0 0 48px rgba(204,23,23,.28);
+    }
+
+    .sobre-badge-year {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 18px 22px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      line-height: 1.2;
+    }
+
+    .sobre-badge-year .big { font-size: 2.6rem; display: block; }
+
+    .sobre-text {
+      font-size: .96rem;
+      color: var(--gray);
+      line-height: 1.82;
+      margin-bottom: 16px;
+    }
+
+    .valores-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .valor-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gray-light);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      border-left: 3px solid var(--red);
+      transition: background .2s, transform .2s;
+    }
+
+    .valor-item:hover { background: rgba(204,23,23,.06); transform: translateX(4px); }
+
+    .valor-item svg { color: var(--red); flex-shrink: 0; }
+
+    /* ========== SERVIÇOS ========== */
+    #servicos {
+      position: relative;
+      overflow: hidden;
+      background-color: #1a1a1a;
+      background-image: url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #servicos::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,.82);
+    }
+
+    #servicos .container { position: relative; z-index: 1; }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .servico-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 32px 22px;
+      text-align: center;
+      transition: background .3s, transform .3s, box-shadow .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servico-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s;
+    }
+
+    .servico-card:hover {
+      background: rgba(204,23,23,.12);
+      border-color: rgba(204,23,23,.35);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(0,0,0,.4);
+    }
+
+    .servico-card:hover::before { transform: scaleX(1); }
+
+    .servico-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(204,23,23,.12);
+      border: 1px solid rgba(204,23,23,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--red-light);
+      transition: background .3s, border-color .3s;
+    }
+
+    .servico-card:hover .servico-icon {
+      background: rgba(204,23,23,.22);
+      border-color: rgba(204,23,23,.5);
+    }
+
+    .servico-card:hover .servico-icon svg {
+      animation: bounceIcon .5s ease;
+    }
+
+    @keyframes bounceIcon {
+      0%   { transform: scale(1) translateY(0); }
+      30%  { transform: scale(1.2) translateY(-4px); }
+      60%  { transform: scale(.95) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    h3.servico-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+    }
+
+    .servico-card p {
+      font-size: .84rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+    }
+
+    /* ========== DIFERENCIAIS ========== */
+    #diferenciais {
+      background: var(--red);
+      padding: 64px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #diferenciais::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .diff-item {
+      padding: 20px 16px;
+      transition: transform .25s;
+    }
+
+    .diff-item:hover { transform: translateY(-6px); }
+
+    .diff-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      color: var(--white);
+      transition: background .25s;
+    }
+
+    .diff-item:hover .diff-icon { background: rgba(255,255,255,.25); }
+
+    h3.diff-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .diff-item p {
+      font-size: .83rem;
+      color: rgba(255,255,255,.82);
+      line-height: 1.6;
+    }
+
+    /* ========== VITRINE CTA ========== */
+    .vitrine-cta-banner {
+      margin-top: 48px;
+      background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+      border: 1px solid rgba(204,23,23,.3);
+      border-radius: 16px;
+      padding: 36px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vitrine-cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--red);
+    }
+
+    .vitrine-cta-banner::after {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(204,23,23,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .vitrine-cta-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .vitrine-cta-banner h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+
+    .vitrine-cta-banner > div > p {
+      font-size: .88rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    .vitrine-strip {
+      background: var(--red);
+      padding: 40px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vitrine-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .vitrine-strip .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .vitrine-strip-text p {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.75);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .vitrine-strip-text h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .btn-vitrine-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,.15);
+      color: var(--white);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,.55);
+      white-space: nowrap;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    .btn-vitrine-outline:hover {
+      background: rgba(255,255,255,.25);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .vitrine-cta-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 24px;
+      }
+      .vitrine-strip .container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ========== PRODUTOS ========== */
+    #produtos { background: var(--white); }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .produto-item {
+      background: var(--gray-light);
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      border: 1px solid transparent;
+      transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+    }
+
+    .produto-item svg {
+      color: var(--red);
+      margin: 0 auto 12px;
+      transition: transform .25s;
+    }
+
+    .produto-item:hover {
+      border-color: var(--red);
+      background: rgba(204,23,23,.04);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(204,23,23,.12);
+    }
+
+    .produto-item:hover svg { transform: scale(1.15); }
+
+    /* ========== CTA FINAL ========== */
+    #cta-final {
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--black);
+      background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.92) 100%);
+    }
+
+    #cta-final::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(204,23,23,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204,23,23,.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .cta-content { position: relative; z-index: 1; }
+
+    #cta-final h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+    }
+
+    #cta-final h2 span { color: var(--red-light); }
+
+    #cta-final p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.62);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ========== LOCALIZAÇÃO ========== */
+    #localizacao { background: var(--gray-light); }
+
+    .localizacao-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contato-infos { display: flex; flex-direction: column; gap: 16px; }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .info-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(204,23,23,.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--gray-mid);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: .92rem;
+      color: var(--gray-dark);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    a.info-value { color: var(--red); transition: color .2s; }
+    a.info-value:hover { color: var(--red-dark); }
+
+    .map-embed {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-embed iframe { width: 100%; height: 100%; border: none; }
+
+    /* ========== FOOTER ========== */
+    #footer {
+      background: #0a0a0a;
+      padding: 60px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 52px;
+      margin-bottom: 52px;
+    }
+
+    .footer-logo {
+      height: 68px;
+      width: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(204,23,23,.45);
+      margin-bottom: 18px;
+    }
+
+    .footer-brand p {
+      font-size: .86rem;
+      color: rgba(255,255,255,.46);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .social-links { display: flex; gap: 10px; }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+
+    .social-link:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    h3.footer-col-title {
+      font-family: var(--font-heading);
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-links a {
+      font-size: .86rem;
+      color: rgba(255,255,255,.46);
+      transition: color .2s, padding-left .2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-links a::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 1px;
+      background: var(--red);
+      flex-shrink: 0;
+      transition: width .2s;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,.9); padding-left: 4px; }
+    .footer-links a:hover::before { width: 12px; }
+
+    .footer-contact-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .84rem;
+      color: rgba(255,255,255,.46);
+      line-height: 1.55;
+    }
+
+    .footer-contact-item svg { color: var(--red-light); flex-shrink: 0; margin-top: 2px; }
+
+    .footer-contact-item a { color: rgba(255,255,255,.46); transition: color .2s; }
+    .footer-contact-item a:hover { color: rgba(255,255,255,.9); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p { font-size: .79rem; color: rgba(255,255,255,.28); }
+
+    /* ========== WHATSAPP FLUTUANTE ========== */
+    .wpp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+    }
+
+    .wpp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 18px rgba(37,211,102,.38);
+      transition: background .2s, transform .2s;
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+
+    .wpp-float a:hover {
+      background: #1db954;
+      transform: scale(1.1);
+      animation: none;
+      box-shadow: 0 6px 22px rgba(37,211,102,.55);
+    }
+
+    .wpp-float svg { width: 28px; height: 28px; fill: var(--white); }
+
+    /* ========== RESPONSIVO ========== */
+    @media (max-width: 1100px) {
+      .servicos-grid    { grid-template-columns: repeat(2, 1fr); }
+      .produtos-grid    { grid-template-columns: repeat(3, 1fr); }
+      .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+      .mvv-grid         { grid-template-columns: 1fr; }
+      .mvv-card:not(:last-child)::after { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner        { grid-template-columns: 1fr; }
+      .hero-image-wrap   { display: none; }
+      .sobre-grid        { grid-template-columns: 1fr; }
+      .sobre-visual      { display: none; }
+      .localizacao-grid  { grid-template-columns: 1fr; }
+      .footer-grid       { grid-template-columns: 1fr 1fr; }
+      .map-embed         { height: 320px; }
+    }
+
+    @media (max-width: 768px) {
+      #header nav,
+      #header .btn-header { display: none; }
+      .hamburger           { display: flex; }
+      section              { padding: 68px 0; }
+      .servicos-grid       { grid-template-columns: 1fr 1fr; }
+      .produtos-grid       { grid-template-columns: repeat(2, 1fr); }
+      .diferenciais-grid   { grid-template-columns: 1fr 1fr; }
+      .footer-grid         { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom       { flex-direction: column; text-align: center; }
+      .valores-grid        { grid-template-columns: 1fr; }
+      #hero                { background-attachment: scroll; }
+      #mvv                 { background-attachment: scroll; }
+      #servicos            { background-attachment: scroll; }
+      #cta-final           { background-attachment: scroll; }
+    }
+
+    @media (max-width: 540px) {
+      .servicos-grid     { grid-template-columns: 1fr; }
+      .produtos-grid     { grid-template-columns: 1fr 1fr; }
+      .diferenciais-grid { grid-template-columns: 1fr; }
+      .hero-actions      { flex-direction: column; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline { width: 100%; justify-content: center; }
+      .hero-stats        { gap: 20px; }
+      .mvv-grid          { grid-template-columns: 1fr; }
+      .hero-logo-box     { width: 280px; height: 280px; }
+      .cta-btns          { flex-direction: column; align-items: center; }
+      .cta-btns .btn-primary,
+      .cta-btns .btn-outline { width: 100%; justify-content: center; }
+      .map-embed         { height: 260px; }
+    }
+
+    @media (max-width: 400px) {
+      .container         { padding: 0 16px; }
+      section            { padding: 52px 0; }
+      .hero-stats        { flex-direction: column; gap: 14px; }
+      .stat-item         { display: flex; align-items: center; gap: 10px; }
+      .stat-item .stat-num { font-size: 1.7rem; }
+      .stat-label        { margin-top: 0; }
+      .produtos-grid     { grid-template-columns: 1fr; }
+      .info-card         { padding: 14px 16px; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================
+     HEADER
+================================================ -->
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<header id="header" role="banner">
+  <div class="container">
+    <a href="#hero" class="logo-wrap" aria-label="MJA Auto Elétrica — ir para o início">
+      <img src="1780452406121_img_7076.jpeg" alt="Logo MJA Auto Elétrica" />
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <a href="#hero">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#localizacao">Localização</a>
+      <a href="vitrine.html">Vitrine</a>
+    </nav>
+
+    <a class="btn-header" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="Falar via WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Fale conosco
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="#hero"        onclick="closeMenu()">Início</a>
+  <a href="#servicos"    onclick="closeMenu()">Serviços</a>
+  <a href="#produtos"    onclick="closeMenu()">Produtos</a>
+  <a href="#sobre"       onclick="closeMenu()">Sobre</a>
+  <a href="#localizacao" onclick="closeMenu()">Localização</a>
+  <a href="vitrine.html" onclick="closeMenu()">Vitrine</a>
+  <a class="m-wpp" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    Falar no WhatsApp
+  </a>
+</nav>
+
+<!-- ================================================
+     HERO
+================================================ -->
+<section id="hero" aria-label="Apresentação">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Especialistas em veículos pesados
+        </div>
+
+        <h1>MJA<br /><span>Auto Elétrica</span></h1>
+
+        <h2>
+          Diagnóstico avançado, manutenção elétrica e programação de módulos para
+          caminhões, carretas e frotas em Cuiabá/MT — qualidade, agilidade e
+          confiança desde 2019.
+        </h2>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento via WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Solicitar orçamento
+          </a>
+          <a class="btn-outline" href="#servicos" aria-label="Ver nossos serviços">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Ver serviços
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Números da empresa">
+          <div class="stat-item">
+            <div class="stat-num" data-count="6" data-prefix="+" data-suffix="">+6</div>
+            <div class="stat-label">Anos de mercado</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="8" data-prefix="+" data-suffix="">+8</div>
+            <div class="stat-label">Serviços especializados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="100" data-prefix="" data-suffix="%">100%</div>
+            <div class="stat-label">Comprometidos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap" aria-hidden="true">
+        <div class="hero-logo-box">
+          <div class="ring ring-3"></div>
+          <div class="ring"></div>
+          <div class="ring ring-2"></div>
+          <img src="1780452406121_img_7076.jpeg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     MVV
+================================================ -->
+<div id="mvv" aria-label="Missão, visão e valores">
+  <div class="container">
+    <div class="mvv-grid">
+      <div class="mvv-card reveal delay-1">
+        <div class="mvv-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3 class="mvv-title">Missão</h3>
+        <p>Resolver problemas elétricos automotivos com rapidez, qualidade e confiança, mantendo as operações dos nossos clientes sempre em movimento.</p>
+      </div>
+      <div class="mvv-card reveal delay-2">
+        <div class="mvv-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3 class="mvv-title">Visão</h3>
+        <p>Ser a autoelétrica mais lembrada e recomendada de Cuiabá, referência em excelência no atendimento a veículos pesados.</p>
+      </div>
+      <div class="mvv-card reveal delay-3">
+        <div class="mvv-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="mvv-title">Valores</h3>
+        <p>Honestidade, agilidade, qualidade, compromisso e respeito norteiam cada atendimento e cada serviço que prestamos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================
+     SERVIÇOS
+================================================ -->
+<section id="servicos" aria-labelledby="servicos-title">
+  <div class="container">
+    <div class="section-header centered dark-section">
+      <div class="section-tag reveal">O que fazemos</div>
+      <h2 class="section-title reveal" id="servicos-title">Nossos serviços</h2>
+      <p class="section-desc reveal delay-1">
+        Soluções completas em elétrica e eletrônica para veículos pesados, com diagnóstico
+        preciso e equipe técnica especializada.
+      </p>
+    </div>
+
+    <div class="servicos-grid">
+      <article class="servico-card reveal delay-1">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3 class="servico-title">Diagnóstico eletrônico</h3>
+        <p>Leitura avançada de códigos de falha com equipamentos de última geração para identificar problemas com precisão.</p>
+      </article>
+
+      <article class="servico-card reveal delay-2">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 class="servico-title">Manutenção elétrica</h3>
+        <p>Manutenção preventiva e corretiva em sistemas elétricos de caminhões, carretas e veículos pesados.</p>
+      </article>
+
+      <article class="servico-card reveal delay-3">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3 class="servico-title">Alternadores e partida</h3>
+        <p>Reparo e revisão completa de alternadores e motores de partida com garantia de serviço.</p>
+      </article>
+
+      <article class="servico-card reveal delay-4">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        </div>
+        <h3 class="servico-title">Programação de módulos</h3>
+        <p>Parametrização e programação de módulos eletrônicos automotivos para caminhões e frotas.</p>
+      </article>
+
+      <article class="servico-card reveal delay-1">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="servico-title">Sistemas elétricos</h3>
+        <p>Instalação, reparo e modernização de sistemas elétricos completos para veículos pesados.</p>
+      </article>
+
+      <article class="servico-card reveal delay-2">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3 class="servico-title">Atendimento a frotas</h3>
+        <p>Suporte especializado para transportadoras e frotistas, com agilidade para minimizar paradas.</p>
+      </article>
+
+      <article class="servico-card reveal delay-3">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 class="servico-title">Correção de falhas</h3>
+        <p>Leitura, análise e correção de códigos de falha em caminhões das principais marcas do mercado.</p>
+      </article>
+
+      <article class="servico-card reveal delay-4">
+        <div class="servico-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3 class="servico-title">Suporte técnico</h3>
+        <p>Orientação e suporte técnico especializado para veículos pesados de todas as marcas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     DIFERENCIAIS
+================================================ -->
+<div id="diferenciais" aria-label="Nossos diferenciais">
+  <div class="container">
+    <div class="diferenciais-grid">
+      <div class="diff-item reveal delay-1">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3 class="diff-title">Mais de 6 anos</h3>
+        <p>Experiência consolidada em elétrica para veículos pesados em Cuiabá e região.</p>
+      </div>
+      <div class="diff-item reveal delay-2">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="diff-title">Peças à pronta entrega</h3>
+        <p>Estoque de componentes elétricos para agilizar o atendimento e reduzir o tempo parado.</p>
+      </div>
+      <div class="diff-item reveal delay-3">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="diff-title">Liberação rápida</h3>
+        <p>Compromisso com agilidade para que seu veículo volte à estrada o quanto antes.</p>
+      </div>
+      <div class="diff-item reveal delay-4">
+        <div class="diff-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3 class="diff-title">Atendimento confiável</h3>
+        <p>Honestidade e transparência em cada diagnóstico e orçamento apresentado.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================
+     PRODUTOS
+================================================ -->
+<section id="produtos" aria-labelledby="produtos-title">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-tag reveal">Componentes</div>
+      <h2 class="section-title reveal" id="produtos-title">Produtos disponíveis</h2>
+      <p class="section-desc reveal delay-1">
+        Trabalhamos com peças e componentes elétricos de qualidade, com entrega rápida
+        para manter seu veículo operacional.
+      </p>
+    </div>
+
+    <div class="produtos-grid">
+      <!-- Alternador: bobina/gerador com raio elétrico -->
+      <div class="produto-item reveal delay-1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h2l2-4 2 4h2"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="23" x2="12" y2="21"/><line x1="3" y1="12" x2="1" y2="12"/><line x1="23" y1="12" x2="21" y2="12"/></svg>
+        Alternadores
+      </div>
+      <!-- Motor de partida: engrenagem com raio (ignição) -->
+      <div class="produto-item reveal delay-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l3 3"/><polyline points="20 2 22 6 18 6 20 2"/></svg>
+        Motores de partida
+      </div>
+      <!-- Bateria: ícone de bateria automotiva -->
+      <div class="produto-item reveal delay-3">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/></svg>
+        Baterias
+      </div>
+      <!-- Chicote elétrico: cabo com ramificações -->
+      <div class="produto-item reveal delay-4">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 12c0-2.5 2-4 4-4s4 1.5 4 4-2 4-4 4"/><path d="M20 12c0-2 1-3 2-3"/><path d="M20 12c0 2 1 3 2 3"/></svg>
+        Chicotes elétricos
+      </div>
+      <!-- Sensor/interruptor: toggle switch -->
+      <div class="produto-item reveal delay-5">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="8" width="22" height="8" rx="4"/><circle cx="16" cy="12" r="3"/></svg>
+        Sensores e interruptores
+      </div>
+      <!-- Relé/fusível: símbolo de fusível elétrico -->
+      <div class="produto-item reveal delay-1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="12" x2="6" y2="12"/><rect x="6" y="8" width="12" height="8" rx="2"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="9" y1="11" x2="15" y2="13"/></svg>
+        Relés e fusíveis
+      </div>
+      <!-- Lâmpada: bulbo com filamento -->
+      <div class="produto-item reveal delay-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h6"/><path d="M10 17h4"/><path d="M12 3a6 6 0 0 1 6 6c0 2.22-1.21 4.16-3 5.2V17H9v-2.8A6.001 6.001 0 0 1 12 3z"/></svg>
+        Lâmpadas e iluminação
+      </div>
+      <!-- Módulo eletrônico: circuito integrado/chip -->
+      <div class="produto-item reveal delay-3">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        Módulos eletrônicos
+      </div>
+      <!-- Conector/terminal: plug elétrico -->
+      <div class="produto-item reveal delay-4">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6h-5c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h5"/><path d="M6 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><line x1="9" y1="9" x2="9" y2="6"/><line x1="13" y1="9" x2="13" y2="6"/><line x1="9" y1="18" x2="9" y2="21"/><line x1="13" y1="18" x2="13" y2="21"/></svg>
+        Conectores e terminais
+      </div>
+      <!-- Sistema de carga e partida: bateria com raio -->
+      <div class="produto-item reveal delay-5">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19"/><path d="M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.19"/><line x1="23" y1="13" x2="23" y2="11"/><polyline points="11 6 7 12 13 12 9 18"/></svg>
+        Sistemas de carga e partida
+      </div>
+    </div>
+
+    <div class="vitrine-cta-banner reveal">
+      <div>
+        <p class="vitrine-cta-label">Catálogo completo disponível</p>
+        <h3>Visite nossa vitrine virtual</h3>
+        <p>Explore todos os produtos, preços e disponibilidade em tempo real na nossa loja online.</p>
+      </div>
+      <a href="vitrine.html" class="btn-primary" style="white-space: nowrap; flex-shrink: 0;" aria-label="Acessar vitrine de produtos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Ver vitrine completa
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     SOBRE
+================================================ -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-visual reveal from-left" aria-hidden="true">
+        <div class="sobre-img-wrap">
+          <img src="1780452406121_img_7076.jpeg" alt="Logo MJA Auto Elétrica" />
+        </div>
+        <div class="sobre-badge-year">
+          <span class="big">2019</span>
+          Fundação
+        </div>
+      </div>
+
+      <div class="sobre-content">
+        <div class="section-tag reveal">Quem somos</div>
+        <h2 class="section-title reveal" id="sobre-title">Nossa história</h2>
+        <p class="sobre-text reveal delay-1">
+          A MJA Autoelétrica foi fundada em 2019, iniciando suas atividades no pátio do Posto
+          Pioneira, com o propósito de oferecer serviços especializados em elétrica para
+          veículos pesados, sempre prezando pela qualidade, agilidade e confiança.
+        </p>
+        <p class="sobre-text reveal delay-2">
+          Desde o início, atendemos caminhoneiros, transportadoras e frotistas com soluções
+          eficientes, diagnóstico preciso e compromisso com a rápida liberação dos veículos.
+          Em 2023, mudamos para nossa atual localização, fortalecendo nossa estrutura e
+          capacidade de atendimento.
+        </p>
+        <p class="sobre-text reveal delay-3">
+          Hoje somos especializados em elétrica para caminhões, carretas e outros veículos
+          pesados — com peças à pronta entrega e atendimento que não deixa seu negócio parado.
+        </p>
+
+        <div class="valores-grid" aria-label="Nossos valores">
+          <div class="valor-item reveal delay-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Honestidade
+          </div>
+          <div class="valor-item reveal delay-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Agilidade
+          </div>
+          <div class="valor-item reveal delay-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Qualidade
+          </div>
+          <div class="valor-item reveal delay-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Compromisso
+          </div>
+          <div class="valor-item reveal delay-5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Respeito
+          </div>
+          <div class="valor-item reveal delay-6">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Peças à pronta entrega
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     CTA FINAL
+================================================ -->
+<section id="cta-final" aria-label="Entre em contato">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="reveal">Seu caminhão na estrada,<br /><span>seu negócio funcionando</span></h2>
+      <p class="reveal delay-1">
+        Entre em contato agora mesmo e receba um diagnóstico especializado.
+        Atendemos frotas, transportadoras e veículos pesados de todas as marcas.
+      </p>
+      <div class="cta-btns reveal delay-2">
+        <a class="btn-primary" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento via WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn-outline" href="mailto:mfautoeletricamt@gmail.com" aria-label="Enviar e-mail">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar e-mail
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     VITRINE CTA (antes do contato)
+================================================ -->
+<div class="vitrine-strip" aria-label="Acesse nossa vitrine de produtos">
+  <div class="container">
+    <div class="vitrine-strip-text reveal">
+      <p>Produtos disponíveis agora</p>
+      <h3>Confira nossa vitrine online</h3>
+    </div>
+    <a href="vitrine.html" class="btn-vitrine-outline reveal delay-1" aria-label="Acessar vitrine de produtos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Acessar vitrine
+    </a>
+  </div>
+</div>
+
+<!-- ================================================
+     LOCALIZAÇÃO
+================================================ -->
+<section id="localizacao" aria-labelledby="localizacao-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal">Onde estamos</div>
+      <h2 class="section-title reveal" id="localizacao-title">Localização e contato</h2>
+      <p class="section-desc reveal delay-1">
+        Estamos na Rod. dos Imigrantes, km 04, em Cuiabá/MT.
+        Venha nos visitar ou entre em contato pelo WhatsApp.
+      </p>
+    </div>
+
+    <div class="localizacao-grid">
+      <div class="contato-infos">
+        <div class="info-card reveal delay-1">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Endereço</div>
+            <div class="info-value">Rod. dos Imigrantes, km 04<br />CEP 78098-325 — Cuiabá/MT</div>
+          </div>
+        </div>
+
+        <div class="info-card reveal delay-2">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div>
+            <div class="info-label">WhatsApp / Telefone</div>
+            <a class="info-value" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="Ligar ou enviar mensagem para (65) 99607-6775">(65) 99607-6775</a>
+          </div>
+        </div>
+
+        <div class="info-card reveal delay-3">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="info-label">E-mail</div>
+            <a class="info-value" href="mailto:mfautoeletricamt@gmail.com" aria-label="Enviar e-mail">mfautoeletricamt@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-card reveal delay-4">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Horário de atendimento</div>
+            <div class="info-value">Segunda a sexta — 07h30 às 18h00</div>
+          </div>
+        </div>
+
+        <div class="info-card reveal delay-5">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Instagram</div>
+            <a class="info-value" href="https://www.instagram.com/mjaautoeletricamt?igsh=NzF0MmdhYmsyZmNq&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram da MJA Auto Elétrica">@mjaautoeletricamt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-embed reveal from-right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9135.170769031498!2d-50.9908841!3d-23.2604363!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94eb473af4658697%3A0xf339fa4ed718fe92!2sClimatizadores%20Europpa!5e1!3m2!1spt-BR!2sbr!4v1780930999037!5m2!1spt-BR!2sbr"
+          title="Localização MJA Auto Elétrica"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     FOOTER
+================================================ -->
+<footer id="footer" aria-label="Rodapé">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="1780452406121_img_7076.jpeg" alt="Logo MJA Auto Elétrica" />
+        <p>Especializada em elétrica, eletrônica e programação de veículos pesados em Cuiabá/MT. Qualidade, confiança e agilidade desde 2019.</p>
+        <div class="social-links">
+          <a class="social-link" href="https://www.instagram.com/mjaautoeletricamt?igsh=NzF0MmdhYmsyZmNq&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram da MJA Auto Elétrica">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="social-link" href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da MJA Auto Elétrica">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Navegação</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="vitrine.html">Vitrine</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Contato</h3>
+        <ul class="footer-contact-list">
+          <li class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Rod. dos Imigrantes, km 04 — Cuiabá/MT
+          </li>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <a href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">(65) 99607-6775</a>
+          </li>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:mfautoeletricamt@gmail.com" aria-label="E-mail">mfautoeletricamt@gmail.com</a>
+          </li>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Seg. a sex. — 07h30 às 18h00
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MJA Auto Elétrica. Todos os direitos reservados.</p>
+      <p>CNPJ: 39.600.180/0001-88</p>
+    </div>
+  </div>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+</footer>
+
+<!-- ================================================
+     WHATSAPP FLUTUANTE
+================================================ -->
+<div class="wpp-float" role="complementary" aria-label="Contato rápido via WhatsApp">
+  <a href="https://wa.me/5565996076775" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa no WhatsApp com a MJA Auto Elétrica">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ================================================
+     SCRIPTS
+================================================ -->
+<script>
+  // Hamburger
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMenu(); });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], #mvv, #diferenciais');
+  const navLinks  = document.querySelectorAll('#header nav a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+
+  sections.forEach(s => navObserver.observe(s));
+
+  // Barra de progresso de scroll
+  const scrollBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total    = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Contador animado nos stats do hero
+  function animateCount(el) {
+    const target  = parseInt(el.dataset.count, 10);
+    const prefix  = el.dataset.prefix  || '';
+    const suffix  = el.dataset.suffix  || '';
+    const dur     = 1600;
+    const step    = 16;
+    const steps   = Math.round(dur / step);
+    let   current = 0;
+    const timer   = setInterval(() => {
+      current++;
+      const value = Math.round(target * (current / steps));
+      el.textContent = prefix + value + suffix;
+      if (current >= steps) {
+        el.textContent = prefix + target + suffix;
+        clearInterval(timer);
+      }
+    }, step);
+  }
+
+  const counterEls = document.querySelectorAll('.stat-num[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counterEls.forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>
